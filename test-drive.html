@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voltura Motors - Test Drive</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="responsive.css">
+<script src="data.js" defer></script><script src="catalogue.js" defer></script><script src="validation.js" defer></script></head>
+<body>
+<main>
+<h1>Book a Test Drive</h1><div class="two"><form id="tf" class="glass pad" novalidate><label>Full name<input name="name" autocomplete="name"></label><label>Phone<input name="phone" inputmode="numeric" placeholder="10-digit mobile"></label><label>Email<input name="email" placeholder="name@example.com"></label><label>Car model<select name="car" id="car"></select></label><label>Preferred date<input type="date" name="date"></label><label>Note (optional)<textarea name="note"></textarea></label><button class="btn">Book Test Drive</button><p id="ok" class="ok" hidden></p></form><div><section class="glass pad"><h2 style="margin-top:0">Your shortlist</h2><ul id="short" class="list"></ul></section><section class="glass pad" style="margin-top:20px"><h2 style="margin-top:0">EMI calculator</h2><label>Car<select id="ec"></select></label><label>Down payment<select id="dn"><option value="10">10%</option><option value="20" selected>20%</option><option value="30">30%</option></select></label><label>Interest rate (% per year)<input id="rt" type="number" value="9" min="1" max="20" step="0.5"></label><label>Tenure<select id="yr"><option value="3">3 years</option><option value="5" selected>5 years</option><option value="7">7 years</option></select></label><div id="emi" class="emi"></div></section></div></div>
+</main>
+</body></html>
