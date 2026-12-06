@@ -1,0 +1,7 @@
+function setErr(el,msg){let m=el.parentNode.querySelector('.err');if(!m){m=document.createElement('small');m.className='err';el.parentNode.append(m)}m.textContent=msg;el.classList.toggle('bad',!!msg);return !msg}
+function wire(form,rules,done){form.addEventListener('submit',e=>{e.preventDefault();const ok=rules.map(([n,test,msg])=>setErr(form.elements[n],test(form.elements[n].value)?'':msg));if(ok.every(Boolean))done(form)})}
+const d=new Date(),today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const email=v=>/^\S+@\S+\.\S+$/.test(v);
+const tf=document.getElementById('tf'),cf=document.getElementById('cf');
+if(tf)wire(tf,[['name',v=>v.trim().length>=3,'Please enter at least 3 letters'],['phone',v=>/^\d{10}$/.test(v),'Enter a 10-digit number'],['email',email,'Enter a valid email'],['car',v=>v,'Please choose a car'],['date',v=>v>=today,'Choose a date from today']],f=>{const s=document.getElementById('ok');s.hidden=false;s.textContent='Test drive booked. '+f.elements.name.value+' - '+f.elements.car.selectedOptions[0].text+' on '+f.elements.date.value;f.reset()});
+if(cf)wire(cf,[['name',v=>v.trim().length>=3,'Please enter at least 3 letters'],['email',email,'Enter a valid email'],['message',v=>v.trim().length>=10,'Minimum 10 characters']],f=>{const s=document.getElementById('ok');s.hidden=false;s.textContent='Thank you, '+f.elements.name.value+'. We will reply to '+f.elements.email.value+' soon.';f.reset()});
