@@ -1,9 +1,0 @@
-/* mobile-first: base styles are the phone layout */
-@media(min-width:600px){.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:2.6rem}}
-@media(min-width:992px){
-.cards{grid-template-columns:repeat(3,1fr)}
-#mb{display:none}
-#nav{display:flex;flex-direction:row;width:auto;padding:0}
-.two{grid-template-columns:1fr 1fr}
-.hero-t h1{font-size:4rem}}
-@media(max-width:991px){.top{align-items:center}}
